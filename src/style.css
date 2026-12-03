@@ -1,6 +1,6 @@
 body{
     font-family: sans-serif;
-    background-color: #f7f9fa;
+    background-color: #d8e3e7;
     padding: 20px;
 }
 
@@ -10,6 +10,7 @@ h1{
 }
 
 form{
+    color: #444;
     background-color: #fff;
     max-width: 600px;
     margin: 0 auto;
