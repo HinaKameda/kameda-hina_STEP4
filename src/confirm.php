@@ -18,6 +18,35 @@
         $gender = $_POST["gender"];
         
         //バリデーション
+        $errors = [];
+        if (trim($name) === '') {
+            $errors[] = '名前を入力してください。';
+        }
+        if ($age === '') {
+            $errors[] = '年齢を入力してください。';
+        }
+        if (trim($phone) === '') {
+            $errors[] = '電話番号を入力してください。';
+        }
+        if (trim($email) === '') {
+            $errors[] = 'メールアドレスを入力してください。';
+        }
+        if (trim($address) === '') {
+            $errors[] = '住所を入力してください。';
+        }
+        if (trim($question) === '') {
+            $errors[] = '質問を入力してください。';
+        }
+        if (trim($gender) === '') {
+            $errors[] = '性別を入力してください。';
+        }
+        if (!empty($errors)) {
+            foreach ($errors as $error) {
+                echo "<p>" . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . "</p>";
+            }
+        }else{
+
+
         if(!preg_match("/^[ぁ-んァ-ヶー一-龠a-zA-Z\s]+$/u",$name)){
             echo "<p>名前はひらがな、カタカナ、漢字、英字のみ利用できます。</P>";
         }elseif(!preg_match("/^[0-9]+$/",$age)||$age<0||$age>150){
@@ -36,8 +65,9 @@
             echo"<p>メールアドレス ：".htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . "</p>";
             echo"<p>住所 :".htmlspecialchars($address,ENT_QUOTES,'UTF-8')."</p>";
             echo"<p>質問:".nl2br(htmlspecialchars($question,ENT_QUOTES,'UTF-8'))."</p>";
-            echo"<p>性別 :{$gender}</p>";
-            }
+            echo"<p>性別 :".htmlspecialchars($gender,ENT_QUOTES,'UTF-8')."</p>";
+                }
+    }
     }else{
         echo"<p>データが送信されていません。</p>";
     }

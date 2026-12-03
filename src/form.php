@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>フォーム入力</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -32,8 +32,8 @@
 
         <label for="gender">性別 :</label>
         <select name="gender">
-            <option value="男性">男性</option>
-            <option value="女性">女性</option>
+            <option value = "男性">男性</option>
+            <option value = "女性">女性</option>
         </select><br><br>
 
         <button type="submit">送信</button>
